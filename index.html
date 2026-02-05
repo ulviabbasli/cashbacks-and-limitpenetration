@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABB AI-Khan Chatbot Ssenariləri</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0066CC 0%, #004C99 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 400px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, #0066CC 0%, #004C99 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .app-header h1 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .bot-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .scenario-selector {
+            padding: 15px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .scenario-selector select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #0066CC;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .chat-area {
+            height: 550px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bot-message {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .customer-message {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 75%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .bot-message .message-content {
+            background: white;
+            color: #333;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .customer-message .message-content {
+            background: #0066CC;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .tag {
+            background: #0066CC;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-weight: 500;
+        }
+
+        .tag:hover {
+            background: #004C99;
+            transform: scale(1.05);
+        }
+
+        .tag.best-match {
+            background: #28a745;
+            position: relative;
+            padding-right: 40px;
+        }
+
+        .tag.best-match::after {
+            content: '⭐';
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .button-primary {
+            background: #0066CC;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .button-primary:hover {
+            background: #004C99;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .textarea-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 13px;
+            resize: vertical;
+            min-height: 60px;
+            font-family: inherit;
+        }
+
+        .timestamp {
+            font-size: 11px;
+            color: #999;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .scenario-title {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #856404;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .loading-dots {
+            display: inline-flex;
+            gap: 4px;
+            padding: 10px;
+        }
+
+        .loading-dots span {
+            width: 8px;
+            height: 8px;
+            background: #999;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+
+        .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        .back-button {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .badge {
+            background: #00BFFF;
+            color: #004C99;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="app-header">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="bot-icon">🤖</div>
+                <div>
+                    <h1>AI-Khan <span class="badge">BETA</span></h1>
+                    <div style="font-size: 12px; opacity: 0.9;">Smart Banking Assistant</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scenario-selector">
+            <select id="scenarioSelect">
+                <option value="">📋 Ssenari seçin...</option>
+                <optgroup label="I - Cashback Paketləri">
+                    <option value="scenario1">1. Paket seçilməyib - Kateqoriya təklifi</option>
+                    <option value="scenario1_1">1.1. Paket seçilməyib - Kömək təklifi</option>
+                    <option value="scenario1_2">1.2. Paket seçilməyib - İdeal paket sualı</option>
+                    <option value="scenario2">2. Son 3 ay əməliyyatlarına əsasən təklif</option>
+                    <option value="scenario2_1">2.1. Statistikaya əsasən uyğun paket təklifi</option>
+                    <option value="scenario3">3. Ayın 10-u və 20-i - Qazanılacaq keşbek</option>
+                    <option value="scenario4">4. Ayın 20-i - Qazanılan keşbek məbləği</option>
+                    <option value="scenario5">5. Ayın 25-i - Cashback Feedback</option>
+                    <option value="scenario5_1">5.1. Ayın 25-i - Nə Düşünürsünüz?</option>
+                </optgroup>
+                <optgroup label="II - Penetration (Limit)">
+                    <option value="scenario6">Limitin bitməsinə 32 gün qalıb</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <div class="chat-area" id="chatArea">
+            <div style="text-align: center; padding: 40px 20px; color: #999;">
+                <div style="font-size: 48px; margin-bottom: 15px;">💬</div>
+                <h3 style="color: #666; font-size: 16px; margin-bottom: 10px;">AI-Khan Chatbot</h3>
+                <p style="font-size: 14px;">Yuxarıdan ssenari seçin və dialoqu canlandırın</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const scenarios = {
+            scenario1: [
+                {
+                    type: 'title',
+                    text: 'Ssenari 1: Paket seçilməyib - Kateqoriya təklifi'
+                },
+                {
+                    type: 'bot',
+                    text: 'Hörmətli müştəri, bu ay keşbek paketi seçməmisiniz. Sizə maraqlı ola bilər:',
+                    tags: ['Ərzaq', 'Aptek', 'Restoran', 'YDM', 'Geyim']
+                },
+                {
+                    type: 'customer',
+                    text: 'Ərzaq',
+                    selected: true
+                },
+                {
+                    type: 'bot',
+                    text: 'Əla seçim! Ərzaq kateqoriyasında aşağıdakı paketlər mövcuddur:',
+                    info: 'Market və ərzaq məhsulları üzrə yüksək keşbek təklif edən paketlər'
+                },
+                {
+                    type: 'bot',
+                    text: 'Sizə hansı paket maraqlıdır?',
+                    tags: ['Ailə Başçısı', 'Gənc+', 'Qənaət Ustası']
+                },
+                {
+                    type: 'customer',
+                    text: 'Ailə Başçısı',
+                    selected: true
+                },
+                {
+                    type: 'bot',
+                    text: 'Sizi Faydalı Keşbek menyusuna yönləndirirəm...',
+                    button: 'Paketi seç və aktivləşdir'
+                }
+            ],
+
+            scenario1_1: [
+                {
+                    type: 'title',
+                    text: 'Ssenari 1.1: Paket seçilməyib - Kömək təklifi'
+                },
+                {
+                    type: 'bot',
+                    text: 'Bu ay çox məşğulsunuzsa, mən sizin üçün ən uyğun paketi bir neçə saniyəyə seçə bilərəm, qəbul edirsinizmi?',
+                    tags: ['Bəli, kömək et', 'Yox, özüm seçəcəm']
+                },
+                {
+                    type: 'customer',
+                    text: 'Bəli, kömək et',
+                    selected: true
+                },
+                {
+                    type: 'bot',
+                    text: 'Əla! Hansı kateqoriya sizin üçün daha vacibdir?',
+                    tags: ['Ərzaq', 'Restoran', 'YDM', 'Aptek', 'Geyim']
+                },
+                {
+                    type: 'customer',
+                    text: 'Ərzaq',
+                    selected: true
+                },
+                {
+                    type: 'bot',
+                    text: '✅ Sizin üçün ən uyğun paket: "Ailə Başçısı"',
+                    info: '• Market alış-verişlərində 3% keşbek\n• Restoranlarda 2% keşbek\n• Apteklərdə 2% keşbek\n• Aylıq maksimum keşbek: 50 AZN',
+                    button: 'Paketi aktivləşdir'
+                }
+            ],
+
+            scenario1_2: [
+                {
+                    type: 'title',
+                    text: 'Ssenari 1.2: Paket seçilməyib - İdeal paket sualı'
+                },
+                {
+                    type: 'bot',
+                    text: 'Sizcə ideal keşbek paketi necə olmalıdır?',
+                    tags: ['Ərzaq daha çox qazandırsın', 'Restoran endirimləri olsun', 'Yanacaqda qazanc olsun']
+                },
+                {
+                    type: 'customer',
+                    text: 'Ərzaq daha çox qazandırsın',
+                    selected: true
+                },
+                {
+                    type: 'bot',
+                    text: 'Əla! Sizin seçiminizə uyğun hazır paket var – baxmaq istəyirsinizmi?',
+                    tags: ['Bəli, göstər', 'Daha ətraflı məlumat', 'Xeyr, təşəkkürlər']
+                },
+                {
+                    type: 'customer',
+                    text: 'Bəli, göstər',
+                    selected: true
+                },
+                {
+                    type: 'bot',
+                    text: '🎯 Tövsiyə olunan paket: "Qənaət Ustası"',
+                    info: '• Marketlərdə 4% keşbek\n• Ərzaq mağazalarında 3.5% keşbek\n• Aylıq maks: 60 AZN',
+                    button: 'Paketi aktivləşdir'
+                }
+            ],
+
+            scenario2: [
+                {
+                    type: 'title',
+                    text: 'Ssenari 2: Son 3 ay əməliyyatlarına əsasən təklif'
+                },
+                {
+                    type: 'bot',
+                    text: 'Hörmətli müştəri, son 3 ayda ən çox xərciniz Market və Kafe/Restoran üzrə olmuşdur.',
+                    info: '📊 Statistika:\n• Market: 847 AZN (23 əməliyyat)\n• Restoran: 432 AZN (15 əməliyyat)'
+                },
+                {
+                    type: 'bot',
+                    text: 'Bu ay sizə uyğun cashback paketi tövsiyyə etməyimi istərdinizmi?',
+                    tags: ['Bəli, istəyirəm', 'Xeyr, maraqlı deyil']
+                },
+                {
+                    type: 'customer',
+                    text: 'Bəli, istəyirəm',
+                    selected: true
+                },
+                {
+                    type: 'bot',
+                    text: 'Ödənişlərinizə uyğun keşbek paketləri:',
+                    info: 'Sizin xərcləmə davranışınıza uyğun paketlər'
+                },
+                {
+                    type: 'bot',
+                    text: 'Sizə hansı paket maraqlıdır?',
+                    tags: ['Ailə Başçısı', 'Macərapərəst', 'Şans', 'Gənc+']
+                },
+                {
+                    type: 'customer',
+                    text: 'Ailə Başçısı',
+                    selected: true
+                },
+                {
+                    type: 'bot',
+                    text: 'Faydalı Keşbek menyusuna yönləndirirəm...',
+                    button: 'Paketi aktivləşdir'
+                }
+            ],
+
+            scenario2_1: [
+                {
+                    type: 'title',
+                    text: 'Ssenari 2.1: Statistikaya əsasən uyğun paket təklifi'
+                },
+                {
+                    type: 'bot',
+                    text: 'Hörmətli müştəri, son 3 ayda sizin əməliyyatlarınıza baxdım:',
+                    info: '📊 Analiz:\n• 12 dəfə market əməliyyatı\n• 7 dəfə restoran əməliyyatı'
+                },
+                {
+                    type: 'bot',
+                    text: 'Sizin üçün ən uyğun paket "Ailə Başçısı" görünür (%3 market, %2 restoran). Bu paketi aktivləşdirmək istərdinizmi?',
+                    tags: ['Bəli, aktiv et', 'Paket haqqında daha ətraflı', 'Xeyr, maraqlı deyil']
+                },
+                {
+                    type: 'customer',
+                    text: 'Paket haqqında daha ətraflı',
+                    selected: true
+                },
+                {
+                    type: 'bot',
+                    text: '📦 "Ailə Başçısı" paketi haqqında:',
+                    info: '✅ Keşbek dərəcələri:\n• Market: 3%\n• Restoran: 2%\n• Aptek: 2%\n• Kommunal: 1.5%\n\n💰 Aylıq maksimum: 50 AZN\n⏱ Keşbek yığılma müddəti: Aylıq\n\n📈 Sizin potensial qazancınız: ~25-30 AZN/ay',
+                    button: 'Paketi aktivləşdir'
+                }
+            ],
+
+            scenario3: [
+                {
+                    type: 'title',
+                    text: 'Ssenari 3: Ayın 10-u və 20-i - Qazanılacaq keşbek'
+                },
+                {
+                    type: 'bot',
+                    text: 'Hörmətli müştəri! 👋'
+                },
+                {
+                    type: 'bot',
+                    text: 'Bu ay seçdiyiniz "Macərapərəst" paketi üzrə, keşbek qazana biləcəyiniz kateqoriyalar:',
+                    info: '💳 Aktiv paket: Macərapərəst\n\n🎯 Keşbek kateqoriyaları:\n• Restoran: 3%\n• YDM: 4%\n• Onlayn alış-veriş: 2.5%\n• Əyləncə: 3%'
+                },
+                {
+                    type: 'bot',
+                    text: '💡 İpucu: YDM-də ən yüksək keşbek əldə edə bilərsiniz! Səyahət planınız varsa, bu fürsətdən yararlanın.',
+                    success: true
+                }
+            ],
+
+            scenario4: [
+                {
+                    type: 'title',
+                    text: 'Ssenari 4: Ayın 20-i - Qazanılan keşbek məbləği'
+                },
+                {
+                    type: 'bot',
+                    text: 'Hörmətli müştəri! 🎉'
+                },
+                {
+                    type: 'bot',
+                    text: 'Bu ay seçdiyiniz "Ailə Başçısı" paketi üzrə qazandığınız keşbek məbləği:',
+                    info: '💰 Ümumi keşbek: 27.50 AZN\n\n📊 Kateqoriya üzrə:\n• Market: 18.30 AZN\n• Restoran: 6.40 AZN\n• Aptek: 2.80 AZN'
+                },
+                {
+                    type: 'bot',
+                    text: '✅ Keşbek balansınıza əlavə edildi! 10 gün ərzində istifadə edə bilərsiniz.',
+                    success: true,
+                    button: 'Keşbek balansını gör'
+                }
+            ],
+
+            scenario5: [
+                {
+                    type: 'title',
+                    text: 'Ssenari 5: Ayın 25-i - Cashback Feedback'
+                },
+                {
+                    type: 'bot',
+                    text: 'Sizcə seçdiyiniz paket sizə uyğun oldumu?',
+                    tags: ['Bəli, çox məmnunam', 'Orta səviyyədə', 'Xeyr, uyğun deyil']
+                },
+                {
+                    type: 'customer',
+                    text: 'Orta səviyyədə',
+                    selected: true
+                },
+                {
+                    type: 'bot',
+                    text: 'Qeyd və ya təkliflərinizi yazın:',
+                    textarea: true,
+                    placeholder: 'Məsələn: Restoran keşbeki daha yüksək olsa yaxşı olar...'
+                },
+                {
+                    type: 'customer',
+                    text: 'Restoran keşbeki artırılsa daha yaxşı olar',
+                    selected: true
+                },
+                {
+                    type: 'bot',
+                    text: 'Təşəkkürlər! Cavabınıza əsasən gələn ay sizə daha uyğun təkliflər göndərəcəyəm. 🙏',
+                    success: true,
+                    button: 'Söhbəti bitir'
+                }
+            ],
+
+            scenario5_1: [
+                {
+                    type: 'title',
+                    text: 'Ssenari 5.1: Ayın 25-i - Nə Düşünürsünüz?'
+                },
+                {
+                    type: 'bot',
+                    text: 'Bu ay "Macərapərəst" paketindən istifadə etdiniz. Nə xoşunuza gəldi, nəyi dəyişmək istərdiniz?',
+                    textarea: true,
+                    placeholder: 'Fikirlərinizi yazın...'
+                },
+                {
+                    type: 'customer',
+                    text: 'Yanacaq stansiyalarında da keşbek olsa daha yaxşı olardı, restoran keşbeki az gəlir',
+                    selected: true
+                },
+                {
+                    type: 'bot',
+                    text: '✅ Qeyd edildi! Sizin rəyiniz bizim üçün çox dəyərlidir.',
+                    info: '🔍 Analiz nəticəsi:\n• Keyword: "yanacaq", "keşbek az"\n• Kateqoriya tələbi: YDM\n• Əlavə təklif: Restoran keşbek artımı',
+                    success: true
+                },
+                {
+                    type: 'bot',
+                    text: 'Gələn ay sizə bu tələblərə uyğun paket təklifləri göndərəcəyəm! 🎯',
+                    button: 'Təşəkkürlər'
+                }
+            ],
+
+            scenario6: [
+                {
+                    type: 'title',
+                    text: 'Ssenari II: Limitin bitməsinə 32 gün qalıb'
+                },
+                {
+                    type: 'bot',
+                    text: 'Hörmətli Nicat bəy, 👋'
+                },
+                {
+                    type: 'bot',
+                    text: 'Sizin 5,000 AZN məbləğli TamKart limitinizin istifadə müddəti 20 Dekabr 2025 tarixində bitəcək.',
+                    info: '⚠️ Qalan vaxt: 32 gün\n💳 Cari limit: 5,000 AZN\n📅 Bitmə tarixi: 20.12.2025'
+                },
+                {
+                    type: 'bot',
+                    text: 'Limitinizin istifadə müddətini uzatmaq üçün aşağıdakı seçimlərdən birini edə bilərsiniz:',
+                    info: '🔹 Onlayn uzat (1 dəqiqə)\n🔹 Ən yaxın filialda müraciət et'
+                },
+                {
+                    type: 'bot',
+                    text: 'Limiti indi uzatmaq istəyirsinizmi?',
+                    button: 'Limiti indi artır'
+                }
+            ]
+        };
+
+        const chatArea = document.getElementById('chatArea');
+        const scenarioSelect = document.getElementById('scenarioSelect');
+
+        scenarioSelect.addEventListener('change', function() {
+            const scenario = this.value;
+            if (scenario && scenarios[scenario]) {
+                displayScenario(scenarios[scenario]);
+            }
+        });
+
+        function displayScenario(messages) {
+            chatArea.innerHTML = '';
+            let delay = 0;
+
+            messages.forEach((msg, index) => {
+                setTimeout(() => {
+                    addMessage(msg);
+                    chatArea.scrollTop = chatArea.scrollHeight;
+                }, delay);
+                delay += 800;
+            });
+        }
+
+        function addMessage(msg) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message';
+
+            if (msg.type === 'title') {
+                messageDiv.innerHTML = `<div class="scenario-title">${msg.text}</div>`;
+            } else if (msg.type === 'bot') {
+                messageDiv.className += ' bot-message';
+                let content = `
+                    <div class="message-content">
+                        ${msg.text}
+                        ${msg.info ? `<div class="info-box">${msg.info.replace(/\n/g, '<br>')}</div>` : ''}
+                        ${msg.success ? `<div class="success-box">✅ Əməliyyat uğurla tamamlandı</div>` : ''}
+                        ${msg.tags ? `<div class="tags-container">${msg.tags.map(tag => {
+                            const isBestMatch = tag.includes('Ailə Başçısı') && msg.text.includes('Best Match');
+                            return `<button class="tag ${isBestMatch ? 'best-match' : ''}">${tag}</button>`;
+                        }).join('')}</div>` : ''}
+                        ${msg.button ? `<button class="button-primary">${msg.button}</button>` : ''}
+                        ${msg.textarea ? `<textarea class="textarea-input" placeholder="${msg.placeholder}"></textarea>` : ''}
+                    </div>
+                `;
+                messageDiv.innerHTML = content;
+            } else if (msg.type === 'customer') {
+                messageDiv.className += ' customer-message';
+                messageDiv.innerHTML = `<div class="message-content">${msg.text}</div>`;
+            }
+
+            chatArea.appendChild(messageDiv);
+        }
+
+        // Add typing indicator animation
+        function showTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot-message';
+            typingDiv.innerHTML = `
+                <div class="message-content">
+                    <div class="loading-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            `;
+            chatArea.appendChild(typingDiv);
+            return typingDiv;
+        }
+    </script>
+</body>
+</html>
